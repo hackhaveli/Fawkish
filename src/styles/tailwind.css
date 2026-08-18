@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   FAWKISH — URBAN LUXURY DESIGN TOKENS
+   ============================================= */
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F6F5F2;
+  --secondary-foreground: #111111;
+  --accent: #B87D4B;
+  --accent-dark: #8E5A2B;
+  --accent-light: #F7EFE8;
+  --muted: #F0EEE9;
+  --muted-foreground: #666666;
+  --card: #FFFFFF;
+  --card-foreground: #111111;
+  --border: #E6E3DC;
+  --input: #E6E3DC;
+  --ring: #111111;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* =============================================
+   SEAMLESS STUDIO PEDESTAL & IMAGE BLENDING
+   ============================================= */
+
+.blend-product {
+  mix-blend-mode: multiply;
+  filter: contrast(1.04) brightness(1.02);
+}
+
+.pedestal-ring {
+  background: radial-gradient(ellipse at center, #E8E4DC 0%, #D8D2C6 60%, rgba(200, 194, 182, 0.4) 100%);
+  box-shadow: 0 16px 24px -6px rgba(0, 0, 0, 0.12), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+.pedestal-glow {
+  background: radial-gradient(circle at 50% 60%, rgba(184, 125, 75, 0.08) 0%, transparent 70%);
+}
+
+.studio-shadow {
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.14));
+}
+
+.studio-shadow-sm {
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.08));
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+
+.btn-black-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #111111;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.btn-black-pill:hover {
+  background-color: #262626;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-black-pill:active {
+  transform: translateY(0);
+}
+
+.btn-outline-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #111111;
+  border: 1.5px solid #111111;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-pill:hover {
+  background-color: #111111;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* =============================================
+   MARQUEE
+   ============================================= */
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* =============================================
+   WHATSAPP PULSE
+   ============================================= */
+
+@keyframes wa-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+}
+
+.wa-pulse {
+  animation: wa-pulse 2.5s ease-in-out infinite;
+}
+
+/* =============================================
+   MODAL
+   ============================================= */
+
+@keyframes modal-in {
+  0% { opacity: 0; transform: scale(0.97) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-enter {
+  animation: modal-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
